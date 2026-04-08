@@ -1,0 +1,383 @@
+/* =========================================================================
+   1. CSS VARIABLES
+   These define the colors, fonts, and spacing for the entire site.
+   Change a value here, and it updates everywhere!
+   ========================================================================= */
+:root {
+    /* Color Palette */
+    --clr-mint: #b8e6d9;
+    --clr-mint-dark: #91ccbc;
+    --clr-lavender: #d8cfff;
+    --clr-lavender-dark: #b5a8eb;
+    --clr-soft-yellow: #fff2b2;
+    --clr-soft-yellow-dark: #e6d38e;
+    
+    --clr-background: #fafaf9; /* Off-white background for softness */
+    --clr-text-main: #333333;
+    --clr-text-light: #666666;
+    --clr-white: #ffffff;
+
+    /* Fonts */
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Outfit', sans-serif;
+
+    /* Transitions & Shadows */
+    --transition: all 0.3s ease;
+    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* =========================================================================
+   2. GLOBAL RESETS & TYPOGRAPHY
+   Cleans up browser defaults and sets basic rules.
+   ========================================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Ensures padding doesn't affect total width */
+}
+
+html {
+    scroll-behavior: smooth; /* Smooth scrolling when clicking nav links */
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--clr-text-main);
+    background-color: var(--clr-background);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* Helper class to restrict width and center content */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================================================================
+   3. NAVIGATION BAR
+   ========================================================================= */
+.navbar {
+    position: fixed; /* Keeps nav at the top when scrolling */
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85); /* Slightly transparent white */
+    backdrop-filter: blur(10px); /* Glassmorphism effect */
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 1000; /* Stays above all other content */
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    transition: var(--transition);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--clr-lavender-dark);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--clr-text-main);
+    font-weight: 500;
+    margin-left: 30px;
+    font-size: 1.05rem;
+    position: relative;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--clr-lavender-dark);
+}
+
+/* Mini underline animation on hover */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--clr-lavender-dark);
+    transition: var(--transition);
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* =========================================================================
+   4. HERO SECTION
+   ========================================================================= */
+.hero-section {
+    height: 100vh; /* Full viewport height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* We will use the AI generated image as background */
+    background: linear-gradient(rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.4)), url('assets/hero_bg.png') center/cover no-repeat;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 2rem;
+    /* Optional: glassmorphism box for better text readability */
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: var(--shadow-soft);
+    animation: fadeIn 1.5s ease-out; /* Simple entry animation */
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-content h1 {
+    font-size: 4.5rem;
+    color: var(--clr-text-main);
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--clr-text-light);
+    margin-bottom: 30px;
+}
+
+/* Global button styling */
+.btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background-color: var(--clr-lavender);
+    color: var(--clr-text-main);
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(216, 207, 255, 0.5); /* Lavendar glow */
+}
+
+.btn:hover {
+    background-color: var(--clr-lavender-dark);
+    color: var(--clr-white);
+    transform: translateY(-3px); /* Button moves up slightly */
+    box-shadow: 0 8px 25px rgba(181, 168, 235, 0.6);
+}
+
+/* =========================================================================
+   4b. DIVINE EASTER SECTION
+   ========================================================================= */
+.divine-easter-section {
+    padding: 120px 0;
+    text-align: center;
+    /* Placeholder gradient until you attach the actual image */
+    background: linear-gradient(135deg, rgba(216, 207, 255, 0.8), rgba(184, 230, 217, 0.8));
+    /* Instructions: Replace the background above with your image when generated: 
+       background: linear-gradient(rgba(216, 207, 255, 0.6), rgba(184, 230, 217, 0.6)), url('assets/divine-easter-bg.png') center/cover no-repeat; */
+    color: var(--clr-text-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.divine-content {
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.65);
+    padding: 60px 50px;
+    border-radius: 24px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-soft);
+    animation: fadeIn 1.5s ease-out;
+}
+
+.divine-content h2 {
+    font-size: 3rem;
+    margin-bottom: 25px;
+    color: var(--clr-text-main);
+}
+
+.divine-content p {
+    font-size: 1.25rem;
+    line-height: 1.8;
+}
+
+/* =========================================================================
+   5. TRADITIONS SECTION (CARDS)
+   ========================================================================= */
+.traditions-section {
+    padding: 100px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-heading h2 {
+    font-size: 2.8rem;
+    margin-bottom: 15px;
+    color: var(--clr-text-main);
+}
+
+.section-heading p {
+    color: var(--clr-text-light);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid columns */
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.card {
+    background: var(--clr-white);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Border top decoration */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background-color: var(--clr-mint);
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card:hover::before {
+    height: 10px;
+}
+
+.card-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 20px auto;
+}
+
+/* Specific background colors for card icons using our palette */
+.mint-bg { background-color: var(--clr-mint); }
+.lavender-bg { background-color: var(--clr-lavender); }
+.yellow-bg { background-color: var(--clr-soft-yellow); }
+
+.card h3 {
+    font-size: 1.6rem;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: var(--clr-text-light);
+}
+
+/* =========================================================================
+   6. GALLERY SECTION
+   ========================================================================= */
+.gallery-section {
+    padding: 80px 0;
+    background-color: var(--clr-white); /* slight contrast from off-white body */
+}
+
+.gallery-grid {
+    display: grid;
+    /* This creates a fluid responsive grid */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.gallery-item {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+    aspect-ratio: 4 / 5; /* Forces consistent image heights */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures images fill the box nicely */
+    transition: transform 0.6s ease; /* Smooth zoom transition */
+}
+
+/* Zoom effect on hover */
+.gallery-item:hover img {
+    transform: scale(1.08); /* Zooms in slightly */
+}
+
+/* =========================================================================
+   7. FOOTER SECTION
+   ========================================================================= */
+.site-footer {
+    background-color: var(--clr-mint-dark);
+    color: var(--clr-white);
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 60px;
+}
+
+/* =========================================================================
+   8. MEDIA QUERIES (RESPONSIVE DESIGN)
+   ========================================================================= */
+@media (max-width: 768px) {
+    /* Rules applied only to screens smaller than 768px (tablets & phones) */
+    
+    .nav-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .nav-links a {
+        margin: 0 15px;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem; /* Smaller heading on mobile */
+    }
+
+    .section-heading h2 {
+        font-size: 2.2rem;
+    }
+}
